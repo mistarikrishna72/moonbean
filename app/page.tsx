@@ -1,6 +1,5 @@
 "use client";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { PointerEvent, useCallback, useEffect, useState } from "react";
 import { ArrowUpRight, Coffee, GraduationCap, Laptop, MessageCircle, Mic, Moon, PartyPopper, Plus, ShoppingBag, Sparkle } from "lucide-react";
 import { Letters, Preloader, useReveal } from "./fx";
@@ -8,7 +7,7 @@ import { Letters, Preloader, useReveal } from "./fx";
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 const Glass = dynamic(() => import("./Glass"), { ssr: false });
 const WHATSAPP = "919427162414"; // country code + number, no +
-const PORTFOLIO = "https://portfolio-phi-nine-32.vercel.app/"; // replace # with your portfolio's full https:// address
+const PORTFOLIO = "https://krishnamistari.vercel.app/"; // replace # with your portfolio's full https:// address
 const HAS_PHOTOS = true; // needs public/gallery-1.png to gallery-4.png
 const RATE = 93.5; // rupees per dollar
 const usd = (rupees: number | string) => `$${(Number(rupees) / RATE).toFixed(2)}`;
@@ -259,25 +258,20 @@ export default function Home() {
         </section>
 
         <footer className="overflow-hidden bg-[#0d0a24] px-6 pt-16 md:px-20">
-          <div className="grid gap-8 md:grid-cols-3">
-            <div><b className="text-[#ffe9a8]">Hours</b><p className="mt-2">Daily, 8 AM to midnight</p></div>
-            <div className="flex flex-col items-start gap-2"><b className="text-[#ffe9a8]">Explore</b><a href="#menu">Menu</a><a href="#space">Space</a></div>
-            <div>
-              <b className="text-[#ffe9a8]">Website by Krishna Mistari</b>
-              <p className="mt-2 text-sm opacity-70">Front-end websites and posters.</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link href="/studio" className="inline-flex items-center gap-2 rounded-full bg-[#ffe9a8] px-5 py-3 font-bold text-black">
-                  My studio <ArrowUpRight size={18} />
-                </Link>
-                <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#ffe9a8] px-5 py-3 font-bold text-[#ffe9a8]">
-                  My portfolio <ArrowUpRight size={18} />
-                </a>
-              </div>
-            </div>
-          </div>
-          <p className="mt-10 text-sm opacity-60">Demo concept. Moonbean is a fictional café.</p>
-          <p aria-hidden className="display mt-6 text-center text-[13vw] font-black leading-none text-[#ffe9a8]">moonbean</p>
-        </footer>
+  <div className="grid gap-8 md:grid-cols-3">
+    <div><b className="text-[#ffe9a8]">Hours</b><p className="mt-2">Daily, 8 AM to midnight</p></div>
+    <div className="flex flex-col items-start gap-2"><b className="text-[#ffe9a8]">Explore</b><a href="#menu">Menu</a><a href="#space">Space</a></div>
+    <div>
+      <b className="text-[#ffe9a8]">Website by Krishna Mistari</b>
+      <p className="mt-2 text-sm opacity-70">Front-end websites and posters.</p>
+      <a href={PORTFOLIO} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#ffe9a8] px-5 py-3 font-bold text-black">
+        My portfolio <ArrowUpRight size={18} />
+      </a>
+    </div>
+  </div>
+  <p className="mt-10 text-sm opacity-60">Demo concept. Moonbean is a fictional café.</p>
+  <p aria-hidden className="display mt-6 text-center text-[13vw] font-black leading-none text-[#ffe9a8]">moonbean</p>
+</footer>
       </div>
     </main>
   );
