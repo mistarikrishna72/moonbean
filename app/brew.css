@@ -1,0 +1,25 @@
+/* preloader */
+.brew { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #ffe9a8; background: radial-gradient(circle at 50% 40%, #2c2163, #0d0a24 65%); transition: transform 1s cubic-bezier(.8,0,.2,1) .4s, border-radius 1s .4s; }
+.brew.gone { transform: translateY(-105%); border-radius: 0 0 50% 50%; }
+.brew-bar { width: 200px; height: 4px; border-radius: 9px; background: #ffffff22; overflow: hidden; }
+.brew-bar i { display: block; height: 100%; background: #ffe9a8; transition: width .1s linear; }
+.stream { stroke-dasharray: 14 5; animation: pour .35s linear infinite; }
+.drop { animation: drop .8s ease-in infinite; }
+.vapour { animation: vapour 1.6s ease-in-out infinite; }
+@keyframes pour { to { stroke-dashoffset: -19; } }
+@keyframes drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(110px); opacity: 0; } }
+@keyframes vapour { 0% { transform: translateY(8px); opacity: 0; } 50% { opacity: .7; } 100% { transform: translateY(-14px); opacity: 0; } }
+
+/* floating buttons */
+.dock-btn { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 10px 25px #0006; transition: transform .35s cubic-bezier(.2,1.6,.4,1), box-shadow .3s; }
+.dock-btn:hover, .dock-btn:focus-visible { transform: translateY(-4px) scale(1.1); box-shadow: 0 14px 35px #0008, 0 0 0 5px #ffffff2e; }
+.dock-tip { position: absolute; right: 64px; white-space: nowrap; padding: 7px 14px; border-radius: 99px; background: #0d0a24; color: #fff; font-size: 13px; opacity: 0; transform: translateX(12px); pointer-events: none; transition: .3s; }
+.dock-btn:hover .dock-tip, .dock-btn:focus-visible .dock-tip { opacity: 1; transform: none; }
+.dock-btn:hover .fly { animation: fly .6s ease infinite; }
+.dock-btn:hover .wiggle { animation: wiggle .6s ease infinite; }
+.dock-btn:hover .hop { animation: hop .7s ease infinite; }
+.pulse::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: pulse 2s ease-out infinite; pointer-events: none; }
+@keyframes fly { 45% { transform: translateY(-9px); opacity: 0; } 55% { transform: translateY(9px); opacity: 0; } }
+@keyframes wiggle { 25% { transform: rotate(-16deg); } 75% { transform: rotate(16deg); } }
+@keyframes hop { 40% { transform: translateY(-5px) scale(1.15); } }
+@keyframes pulse { to { transform: scale(1.7); opacity: 0; } }
